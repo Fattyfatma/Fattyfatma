@@ -1,4 +1,4 @@
-# Hi, I'm Fatuma Usanase 👋
+# Hi, I'm Fatuma Usanase 
 
 **IT Support | Systems & Network Administration | Networking & Cybersecurity**
 
