@@ -1,0 +1,61 @@
+! SW1 - Layer 2 access switch configuration template
+! Assumed ports: Fa0/1-4 ADMIN; Fa0/5-8 FINANCE;
+! Fa0/9-12 IT; Fa0/13-16 GUEST; Gi0/1 trunk to R1.
+! Adapt interface names and port ranges to your switch model.
+
+enable
+configure terminal
+hostname SW1
+no ip domain-lookup
+
+vlan 10
+ name ADMIN
+exit
+vlan 20
+ name FINANCE
+exit
+vlan 30
+ name IT
+exit
+vlan 40
+ name GUEST
+exit
+
+interface range FastEthernet0/1-4
+ description ADMIN_CLIENTS
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+exit
+interface range FastEthernet0/5-8
+ description FINANCE_CLIENTS
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+exit
+interface range FastEthernet0/9-12
+ description IT_CLIENTS
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+exit
+interface range FastEthernet0/13-16
+ description GUEST_CLIENTS
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+exit
+
+interface GigabitEthernet0/1
+ description 802.1Q_TRUNK_TO_R1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40
+ no shutdown
+exit
+
+end
+write memory
+
+! Verify: show vlan brief
+!          show interfaces trunk
+!          show interfaces status
